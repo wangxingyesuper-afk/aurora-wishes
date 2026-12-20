@@ -1,0 +1,8 @@
+node_modules/
+.vite/
+*.log
+.deploy-token.json
+.deploy-device.json
+.playwright/
+_shots/
+_tmp/

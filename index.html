@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#03080f" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Aurora Wishes 极光星愿——一棵可以旋转、许愿、放烟花的 3D 星河圣诞树。上传照片，让回忆成为星云里的星球。" />
+    <meta property="og:title" content="Aurora Wishes · 极光星愿" />
+    <meta property="og:description" content="把心愿写进星河。旋转、许愿、点亮一场属于你的冬日烟花。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./og-cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Aurora Wishes · 极光星愿</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <div id="app" class="app is-loading">
+      <div class="scene-shell">
+        <canvas id="scene" class="scene" aria-label="由六万四千颗粒子组成的 3D 极光星河圣诞树。可拖拽旋转，滚轮缩放。"></canvas>
+        <div class="scene-vignette" aria-hidden="true"></div>
+        <div class="grain" aria-hidden="true"></div>
+      </div>
+
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Aurora Wishes 极光星愿，回到首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none">
+              <path d="M18 3.5c.8 8.2 5.9 13.3 14 14.5-8.1 1.2-13.2 6.3-14 14.5C17.2 24.3 12.1 19.2 4 18 12.1 16.8 17.2 11.7 18 3.5Z" fill="currentColor"/>
+              <circle cx="28.2" cy="7.2" r="1.5" fill="currentColor" opacity=".8"/>
+              <circle cx="7.2" cy="28.6" r="1" fill="currentColor" opacity=".65"/>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>AURORA <em>WISHES</em></strong>
+            <small>极光星愿 · 把心愿写进星河</small>
+          </span>
+        </a>
+
+        <nav class="top-actions" aria-label="星愿控制">
+          <button id="soundBtn" class="icon-btn" type="button" aria-label="开启音乐与音效" aria-pressed="false" title="开启音乐与音效 (M)">
+            <svg class="icon icon-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.1 3.5V6L7.4 9.5H4Z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>
+            <svg class="icon icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.1 3.5V6L7.4 9.5H4Z"/><path d="M15 8.6a5 5 0 0 1 0 6.8M17.8 6a8.8 8.8 0 0 1 0 12"/></svg>
+          </button>
+          <span class="top-sep" aria-hidden="true"></span>
+          <button id="editBtn" class="top-btn" type="button" aria-label="写下心愿" title="写下心愿 (E)">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5 4 4M5 19l3.8-.8L19 8a2.1 2.1 0 0 0-3-3L5.8 15.2 5 19Z"/><path d="m13.5 6.5 4 4"/></svg>
+            <span class="btn-label">写下心愿</span>
+          </button>
+          <button id="galleryBtn" class="top-btn" type="button" aria-label="管理照片星云" title="管理照片星云 (P)">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.3"/><circle cx="9" cy="10" r="1.4"/><path d="m5.5 16 4.2-4 3 2.7 2.5-2.1 3.3 3.4"/></svg>
+            <span class="btn-label">照片星云</span>
+            <span id="photoBadge" class="badge" aria-label="已上传照片数">0</span>
+          </button>
+          <button id="shareBtn" class="top-btn" type="button" aria-label="分享这片星愿" title="分享这片星愿 (S)">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.2"/><circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="18.5" r="2.2"/><path d="m8 11 8-4.3M8 13l8 4.3"/></svg>
+            <span class="btn-label">分享</span>
+          </button>
+          <button id="helpBtn" class="icon-btn help-btn" type="button" aria-label="查看玩法与快捷键" title="玩法与快捷键 (?)">
+            <span aria-hidden="true">?</span>
+          </button>
+        </nav>
+      </header>
+
+      <main id="main" class="hero" aria-label="冬日祝福">
+        <p class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✦</span><span id="wishEyebrow">A WISH WRITTEN IN STARLIGHT</span></p>
+        <h1 id="wishHeadline" class="hero-title">Merry Christmas</h1>
+        <div class="title-rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+        <p id="wishMessage" class="hero-message">愿这漫天星火，照亮你回家的路。
+愿你所念皆平安，所愿皆成真。</p>
+        <p id="wishSignature" class="hero-signature">— Aurora Wishes</p>
+      </main>
+
+      <div class="corner-note" aria-hidden="true">
+        <span>MMXXVI</span><span class="corner-line"></span><span>WINTER SOLSTICE</span>
+      </div>
+
+      <div class="bottom-layer">
+        <p id="nowPlaying" class="now-playing" hidden>
+          <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <button id="trackBtn" type="button" title="切换曲目 (N)"><span id="trackLabel">Jingle Bells · 星铃</span><span class="track-switch">切歌 ↻</span></button>
+        </p>
+        <div class="dock" role="toolbar" aria-label="星河形态与氛围">
+          <div class="segmented" role="group" aria-label="星河形态">
+            <button id="treeBtn" class="seg-btn is-active" type="button" aria-label="聚成星树" aria-pressed="true" title="聚成星树 (T)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 3.6 5.2-2.2-.5L17 12.5h-3l3.7 4.7H6.3L10 12.5H7l3.6-4.8-2.2.5L12 3Z"/><path d="M12 17v4"/></svg>
+              <span class="seg-long">聚成星树</span><span class="seg-short">星树</span>
+            </button>
+            <button id="nebulaBtn" class="seg-btn" type="button" aria-label="星云相册" aria-pressed="false" title="星云相册 (X)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2a7.8 7.8 0 1 0 7.4 10.1 1.1 1.1 0 0 0-1.6-1.2A5.3 5.3 0 1 1 12 6.8a4 4 0 0 1 2.3.7 1.1 1.1 0 1 0 1.3-1.8A7.8 7.8 0 0 0 12 4.2Z"/><circle cx="16.5" cy="5.2" r="1"/><circle cx="20" cy="9.2" r=".8"/></svg>
+              <span class="seg-long">星云相册</span><span class="seg-short">星云</span>
+            </button>
+          </div>
+          <span class="dock-sep" aria-hidden="true"></span>
+          <div class="themes" role="group" aria-label="切换星河主题">
+            <button class="theme-dot" data-theme="aurora" type="button" aria-label="切换极光青金主题" aria-pressed="true" title="极光青金"><i></i></button>
+            <button class="theme-dot" data-theme="rose" type="button" aria-label="切换蔷薇星云主题" aria-pressed="false" title="蔷薇星云"><i></i></button>
+            <button class="theme-dot" data-theme="amethyst" type="button" aria-label="切换紫夜星河主题" aria-pressed="false" title="紫夜星河"><i></i></button>
+            <button class="theme-dot" data-theme="ember" type="button" aria-label="切换琥珀暖冬主题" aria-pressed="false" title="琥珀暖冬"><i></i></button>
+          </div>
+          <span class="dock-sep optional-sep" aria-hidden="true"></span>
+          <button id="fireworksBtn" class="firework-btn" type="button" aria-label="点亮烟花秀" title="点亮烟花秀 (F)">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8v4M12 17.2v4M2.8 12h4M17.2 12h4M5.5 5.5l2.8 2.8M15.7 15.7l2.8 2.8M18.5 5.5l-2.8 2.8M8.3 15.7l-2.8 2.8"/><circle cx="12" cy="12" r="2.1"/></svg>
+            <span id="fireworksLabel"><span class="fw-long">点亮烟花</span><span class="fw-short">烟花</span></span>
+          </button>
+          <button id="rotateBtn" class="dock-round" type="button" aria-label="暂停自动旋转" aria-pressed="true" title="暂停自动旋转 (Space)">
+            <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg>
+            <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 8 6-8 6V6Z"/></svg>
+          </button>
+        </div>
+        <p id="gestureHint" class="gesture-hint">拖拽旋转 · 滚轮缩放 · 轻点撒下星光</p>
+      </div>
+
+      <button id="resetViewBtn" class="reset-view" type="button" title="重置视角 (R)" aria-label="重置视角">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5A8 8 0 1 1 4.2 14"/><path d="M4.5 4.5v4.3h4.3"/></svg>
+      </button>
+
+      <footer class="site-foot">
+        <span>© 2026 AURORA WISHES</span>
+        <span class="foot-dot">·</span>
+        <span>灵感来自 <a href="https://github.com/zwxll/galaxy-christmas-tree" target="_blank" rel="noopener noreferrer">Galaxy Christmas Tree</a>，独立原创实现</span>
+      </footer>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <div id="countdown" class="countdown" hidden aria-live="assertive" aria-atomic="true">
+        <span class="countdown-kicker">THE SKY IS LISTENING</span>
+        <strong id="countdownNumber">3</strong>
+        <span class="countdown-note">星河正在回应你的心愿</span>
+      </div>
+      <div id="loader" class="loader" aria-live="polite">
+        <div class="loader-star" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p>正在点亮星河</p>
+      </div>
+    </div>
+
+    <section id="fallback" class="fallback" hidden>
+      <div class="fallback-card">
+        <span class="fallback-star" aria-hidden="true">✦</span>
+        <p class="eyebrow">AURORA WISHES</p>
+        <h1>Merry Christmas</h1>
+        <p>这片星河需要支持 WebGL 2 的现代浏览器与硬件加速。<br />请使用最新版 Chrome、Edge、Safari 或 Firefox 重新打开。</p>
+      </div>
+    </section>
+
+    <dialog id="editDialog" class="modal" aria-labelledby="editTitle">
+      <div class="modal-card">
+        <header class="modal-head">
+          <div><p class="modal-kicker">MAKE IT YOURS</p><h2 id="editTitle">写下你的冬夜心愿</h2></div>
+          <button class="modal-close" type="button" data-close aria-label="关闭">×</button>
+        </header>
+        <p class="modal-desc">这段祝福会出现在星河左侧，也会随专属链接一起送给对方。</p>
+        <form id="editForm" novalidate>
+          <label class="field">
+            <span class="field-label">眉题 <small>主标题上方的小句子</small></span>
+            <input id="editEyebrow" name="eyebrow" type="text" maxlength="44" autocomplete="off" />
+          </label>
+          <div class="field-row">
+            <label class="field field-grow">
+              <span class="field-label">主标题 <small>中英文皆可</small></span>
+              <input id="editHeadline" name="headline" type="text" maxlength="30" autocomplete="off" required />
+            </label>
+            <label class="field field-firework">
+              <span class="field-label">烟花文字 <small>最多 8 个字</small></span>
+              <input id="editFireworks" name="fireworksText" type="text" maxlength="8" autocomplete="off" />
+            </label>
+          </div>
+          <label class="field">
+            <span class="field-label">祝福正文 <small>换行会被保留</small></span>
+            <textarea id="editMessage" name="message" rows="3" maxlength="160" required></textarea>
+          </label>
+          <label class="field">
+            <span class="field-label">落款 <small>选填 · 你的名字或一句话</small></span>
+            <input id="editSignature" name="signature" type="text" maxlength="28" autocomplete="off" />
+          </label>
+          <p id="editError" class="form-error" role="alert" hidden></p>
+          <footer class="modal-actions">
+            <button id="restoreWishBtn" class="btn btn-ghost" type="button">恢复默认</button>
+            <span class="action-spacer"></span>
+            <button class="btn btn-ghost" type="button" data-close>取消</button>
+            <button class="btn btn-primary" type="submit">保存并点亮 ✦</button>
+          </footer>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog id="galleryDialog" class="modal modal-wide" aria-labelledby="galleryTitle">
+      <div class="modal-card">
+        <header class="modal-head">
+          <div><p class="modal-kicker">MEMORIES IN ORBIT</p><h2 id="galleryTitle">把回忆放进星云</h2></div>
+          <button class="modal-close" type="button" data-close aria-label="关闭">×</button>
+        </header>
+        <p class="modal-desc">上传最多 12 张照片。它们只保存在这台设备，并会在「星云相册」里变成环绕星河的流金记忆星球。</p>
+        <div class="gallery-head">
+          <span class="gallery-count">我的照片 <b id="galleryCount">0</b> / 12</span>
+          <span class="privacy-chip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="10" width="12" height="10" rx="2.3"/><path d="M8.5 10V7.7a3.5 3.5 0 0 1 7 0V10"/></svg>只在本地，不会上传</span>
+        </div>
+        <div id="galleryEmpty" class="gallery-empty">
+          <div class="sample-cards" aria-hidden="true">
+            <span class="sample-card card-one">平安</span>
+            <span class="sample-card card-two">喜乐</span>
+            <span class="sample-card card-three">如愿</span>
+          </div>
+          <p>星云里现在漂着三枚祝愿星币。<br />放入你的照片，它们就会变成独属于你的星光。</p>
+        </div>
+        <div id="galleryGrid" class="gallery-grid" hidden></div>
+        <label id="dropZone" class="upload-zone" for="photoInput" tabindex="0">
+          <span class="upload-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5"/><path d="M5 15.5V18a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 18v-2.5"/></svg>
+          </span>
+          <span><strong id="uploadLabel">选择照片</strong><small>或将照片拖到这里 · JPG / PNG / WebP · 可多选</small></span>
+          <input id="photoInput" type="file" accept="image/*" multiple hidden />
+        </label>
+        <p id="galleryError" class="form-error" role="alert" hidden></p>
+        <footer class="modal-actions">
+          <button id="clearPhotosBtn" class="btn btn-ghost btn-danger" type="button">清空照片</button>
+          <span class="action-spacer"></span>
+          <span class="modal-foot-note">清晰照片经本地压缩后保存</span>
+          <button id="viewNebulaBtn" class="btn btn-primary" type="button">去星云里看看 ✦</button>
+        </footer>
+      </div>
+    </dialog>
+
+    <dialog id="shareDialog" class="modal modal-share" aria-labelledby="shareTitle">
+      <div class="modal-card">
+        <header class="modal-head">
+          <div><p class="modal-kicker">SEND A LITTLE STARLIGHT</p><h2 id="shareTitle">把这片星愿送给 TA</h2></div>
+          <button class="modal-close" type="button" data-close aria-label="关闭">×</button>
+        </header>
+        <p class="modal-desc">专属链接会带上你此刻的祝福与主题。对方打开，就能看见同一句话在星河里被点亮。</p>
+        <div class="share-layout">
+          <div class="poster-frame">
+            <div id="posterLoading" class="poster-loading"><span class="mini-loader"></span><p>正在冲印海报…</p></div>
+            <img id="posterPreview" alt="你的专属星愿海报预览" hidden />
+          </div>
+          <div class="share-side">
+            <label class="share-label" for="shareLink">专属星愿链接</label>
+            <div class="copy-row">
+              <input id="shareLink" type="text" readonly aria-label="专属星愿链接" />
+              <button id="copyLinkBtn" class="btn btn-primary btn-small" type="button">复制</button>
+            </div>
+            <div class="qr-row">
+              <div class="qr-box"><img id="qrImage" alt="专属星愿链接二维码" hidden /><div id="qrLoading" class="mini-loader"></div></div>
+              <p><strong>扫一扫，点亮同一片星河</strong><span>适合发给朋友，也适合贴在礼物卡片上。</span></p>
+            </div>
+            <button id="downloadPosterBtn" class="btn btn-primary btn-wide" type="button" disabled>保存星愿海报</button>
+            <button id="nativeShareBtn" class="btn btn-ghost btn-wide" type="button" hidden>更多分享方式</button>
+            <p class="share-privacy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="10" width="12" height="10" rx="2.3"/><path d="M8.5 10V7.7a3.5 3.5 0 0 1 7 0V10"/></svg>链接只包含文字与主题；照片不会离开你的浏览器。</p>
+          </div>
+        </div>
+        <footer class="modal-actions">
+          <span class="action-spacer"></span>
+          <button class="btn btn-ghost" type="button" data-close>关闭</button>
+        </footer>
+      </div>
+    </dialog>
+
+    <dialog id="helpDialog" class="modal" aria-labelledby="helpTitle">
+      <div class="modal-card">
+        <header class="modal-head">
+          <div><p class="modal-kicker">LITTLE SECRETS</p><h2 id="helpTitle">和这片星河玩一会儿</h2></div>
+          <button class="modal-close" type="button" data-close aria-label="关闭">×</button>
+        </header>
+        <div class="help-grid">
+          <div class="help-item"><span>01</span><div><strong>拖拽旋转 · 滚轮缩放</strong><p>从任意角度看这棵树。轻点画面任意处，会有一小簇星光回应你。</p></div></div>
+          <div class="help-item"><span>02</span><div><strong>聚成星树 ↔ 星云相册</strong><p>切换成星云后，上传的照片会变成环绕的圆框星球，点击即可放大查看。</p></div></div>
+          <div class="help-item"><span>03</span><div><strong>点亮一场烟花</strong><p>烟花文字会先被星火写进夜空，随后是浪漫的满天星雨。上传照片后，还能看到照片粒子烟花。</p></div></div>
+          <div class="help-item"><span>04</span><div><strong>写下的话，会被记住</strong><p>祝福、主题和音乐偏好会保存在本机；分享按钮可以生成带祝福的专属链接与海报。</p></div></div>
+        </div>
+        <div class="shortcut-table" aria-label="键盘快捷键">
+          <span><kbd>T</kbd> 星树</span><span><kbd>X</kbd> 星云</span><span><kbd>F</kbd> 烟花</span><span><kbd>E</kbd> 编辑</span><span><kbd>P</kbd> 照片</span><span><kbd>S</kbd> 分享</span><span><kbd>M</kbd> 音乐</span><span><kbd>N</kbd> 切歌</span><span><kbd>Space</kbd> 暂停旋转</span><span><kbd>R</kbd> 重置视角</span><span><kbd>Esc</kbd> 关闭</span>
+        </div>
+        <footer class="modal-actions">
+          <span class="credit-line">若喜欢，请把这片星火送给一个你想念的人。</span>
+          <span class="action-spacer"></span>
+          <button class="btn btn-primary" type="button" data-close>开始许愿 ✦</button>
+        </footer>
+      </div>
+    </dialog>
+
+    <dialog id="lightbox" class="lightbox" aria-label="照片星云放大预览">
+      <button id="lightboxClose" class="lightbox-close" type="button" aria-label="关闭大图">×</button>
+      <figure>
+        <img id="lightboxImage" alt="" />
+        <figcaption id="lightboxCaption"></figcaption>
+      </figure>
+    </dialog>
+
+    <noscript>
+      <div class="noscript">这片星河需要启用 JavaScript 才能转动。祝你圣诞快乐，愿心愿成真。</div>
+    </noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "aurora-wishes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aurora Wishes — an original interactive 3D particle Christmas tree with wishes, music and a photo nebula.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "test": "node tests/core.test.mjs",
+    "check": "npm run test && npm run build",
+    "deploy": "node scripts/deploy-github.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "qrcode": "^1.5.4",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "vite": "^8.4.4"
+  }
+}
